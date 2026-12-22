@@ -1,0 +1,30 @@
+/* طبقة التفاعل المشتركة */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vo .16s ease-in both}::view-transition-new(root){animation:vn .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vo{to{opacity:0}}@keyframes vn{from{opacity:0;transform:translateY(14px)}}
+.player,.book>div>.cov{view-transition-name:pic}.top{view-transition-name:top}::view-transition-group(pic){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.card .pic,.card .cov{transition:transform .22s ease-out,box-shadow .22s}.card .tilt{transition-duration:.06s;box-shadow:0 18px 34px #000a;z-index:2}
+.card .tilt>img{transform:none!important}
+.card .pic:before,.card .tilt .gl{pointer-events:none}.card .pic:before{content:"";position:absolute;inset:0;z-index:1;opacity:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#fff4,#0000 55%);transition:opacity .2s}.card .tilt:before{opacity:1}.card .pic .tag{z-index:2}
+.card:active .pic,.card:active .cov{transform:scale(.96)!important}.btn{transition:transform .12s,background .15s,border-color .15s}.btn:active{transform:scale(.95)}
+.sec.rv>header,.sec.rv .row>*{opacity:0;transform:translateY(26px)}.sec.rv.in>header,.sec.rv.in .row>*{opacity:1;transform:none;transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*45ms)}
+#toasts{position:fixed;inset-inline:0;bottom:calc(var(--bar,0px) + 18px);z-index:60;display:grid;justify-items:center;gap:8px;pointer-events:none}.toast{background:var(--s1);border:1px solid var(--ac);border-radius:12px;padding:12px 20px;box-shadow:0 18px 50px #000b;animation:ti .45s cubic-bezier(.2,1.5,.4,1);max-width:92vw}.toast b{display:block;color:var(--ac)}.toast.out{opacity:0;transition:opacity .4s}@keyframes ti{from{transform:translateY(60px) scale(.8);opacity:0}}
+.burst{position:fixed;inset:0;z-index:70;pointer-events:none}
+.ad{margin:20px var(--pad);padding:10px;border:1px solid var(--line);border-radius:10px;min-height:110px}aside .ad{margin:16px 0}.ad small{color:var(--mut)}
+/* رحلتي */
+.trip{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:0 var(--pad)}.trip>section{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:22px}.trip h2{font-size:1.2rem;margin-bottom:12px}
+.tr-l{grid-column:span 4;text-align:center}.tr-l p{color:var(--mut);margin:0}.ring{--sz:170px;width:var(--sz);height:var(--sz);margin:0 auto 14px;border-radius:50%;display:grid;place-content:center;background:radial-gradient(circle,var(--s1) 61%,#0000 62%),conic-gradient(var(--ac) calc(var(--p)*1turn),var(--s2) 0)}.ring b{font-size:3.6rem;line-height:1}.ring span{color:var(--mut)}
+.tr-s{grid-column:span 8;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center}.tr-s b{display:block;font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;color:var(--ac);font-variant-numeric:tabular-nums}.tr-s span{color:var(--mut)}
+.tr-w{grid-column:span 7}.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;height:170px}.wk>div{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px}.wk i{align-self:end;width:min(100%,44px);height:max(4px,calc(var(--h)*100%));background:var(--ac);border-radius:6px 6px 2px 2px;transform-origin:bottom;animation:gr .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}.wk small{color:var(--mut)}@keyframes gr{from{transform:scaleY(0)}}
+.tr-g{grid-column:span 5}.tr-g a{display:block;text-decoration:none;margin:0 0 12px}.tr-g i{display:block;height:9px;width:calc(var(--h)*100%);background:var(--ac);border-radius:9px;transform-origin:right;animation:gx .7s both;animation-delay:calc(var(--i)*70ms)}@keyframes gx{from{transform:scaleX(0)}}.tr-g p{color:var(--mut)}
+.trip .tr-b{grid-column:1/-1}.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.bdg>div{text-align:center;padding:14px 10px;border-radius:12px;background:var(--s2);color:var(--mut)}.bdg svg{width:52px;display:block;margin:0 auto 8px;opacity:.35}.bdg b,.bdg small{display:block}.bdg .got{color:var(--tx);box-shadow:inset 0 0 0 1px var(--ac)}.bdg .got svg{opacity:1;color:var(--ac);animation:ti .5s both;animation-delay:calc(var(--i)*50ms)}.tr-r{grid-column:1/-1}
+@media(max-width:860px){.trip>section{grid-column:1/-1}.tr-s{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* الشاشات المتوسطة: القائمة تنزل سطر ثاني بدل ما تطلع عن العرض */
+@media(min-width:861px) and (max-width:1240px){.top{flex-wrap:wrap;gap:6px 16px;padding-block:10px}.top .search{order:2;flex:1 1 240px;margin:0}.top nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}}
+/* توقيع A21 أسفل كل صفحة */
+footer .by{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:14px}.by>a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.by img{display:block}
+.g3{height:5px;background:var(--g3)}.g3.ev{position:relative;height:44px;display:grid;place-items:center;overflow:hidden}.g3 canvas{position:absolute;inset:0;width:100%;height:100%}.g3 strong{position:relative;background:#0b0d10;color:#fff6e3;padding:3px 20px;border-radius:9px;font-size:1.05rem}
+.by canvas{width:150px;height:64px;border-radius:9px;display:block}
+/* شعار A21 جنب اسم القسم */
+.brand svg.mk{width:auto;height:34px;border-radius:7px;flex:none}

@@ -1,0 +1,50 @@
+/* مكتبة A21: نفس أساس سينما A21 بهوية ثانية: حبر أزرق ونحاس وأغلفة قماش */
+@font-face{font-family:Amiri;src:url(fonts/amiri-400.woff2);font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Amiri;src:url(fonts/amiri-700.woff2);font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Amiri;src:url(fonts/amiri-l400.woff2);font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Amiri;src:url(fonts/amiri-l700.woff2);font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--bg:#0e1422;--s1:#151d2e;--s2:#1e283d;--line:#2f3b54;--tx:#eef0f4;--mut:#a7b1c4;--ac:#e2b56c;--acd:#1c1303;--bar:0px}
+.top{background:#0e1422f2}.btn.p:hover{background:#f0c987}body{padding-bottom:var(--bar)}
+h1,.sec h2,.pg h1,.brand span{font-family:Amiri,"Sakkal Majalla","Geeza Pro",serif;font-weight:700}.brand{font-size:1.5rem}.sec h2{font-size:1.65rem}
+/* الغلاف */
+.cov{position:relative;aspect-ratio:2/3;border-radius:3px 7px 7px 3px;overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:15% 11% 11%;text-align:center;color:#f6e3bd;background:var(--c,#3b2030);container-type:inline-size;box-shadow:0 10px 22px #0007;isolation:isolate}
+.cov:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0006 0,#fff1 3.5%,#0003 6%,#0000 11%),repeating-linear-gradient(45deg,#ffffff07 0 1px,#0000 1px 3px)}
+[dir=rtl] .cov:before{transform:none}
+.cov:after{content:"";position:absolute;inset:5% 6% 5% 10%;border:1px solid #e2b56c99;outline:1px solid #e2b56c44;outline-offset:3px;border-radius:2px;pointer-events:none}
+.cov b{align-self:center;font:700 clamp(.8rem,19cqw,3.6rem)/1.32 Amiri,serif!important;margin:0!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow-wrap:anywhere}
+.cov b.m{font-size:clamp(.74rem,14.5cqw,2.7rem)!important}.cov b.s{font-size:clamp(.66rem,11cqw,2.1rem)!important}
+.cov i{font:400 clamp(.66rem,9cqw,1.5rem)/1.4 Amiri,serif;opacity:.88;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.cov svg{width:19cqw;margin:0 auto 5cqw;color:#e2b56c;opacity:.85;display:block}
+.card .cov{transition:transform .2s}.card:hover .cov{transform:translateY(-5px)}
+.card>small.k{color:var(--ac)}
+/* الواجهة */
+.hero.b{min-height:0;background:radial-gradient(90% 130% at 18% 30%,#26365a 0,#0e1422 70%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px;padding:44px var(--pad) 38px}.hero.b:after{display:none}.hero.b>div{padding:0;max-width:none}
+.hero.b h1{font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:1.25}.hero.b p{font-size:1.12rem}
+.fan{position:relative;height:clamp(230px,30vw,400px)}.fan a{position:absolute;top:50%;left:50%;width:clamp(125px,16vw,220px);transform:translate(calc(-50% + var(--x)),-50%) rotate(var(--a));transition:transform .25s}.fan a:hover{transform:translate(calc(-50% + var(--x)),-54%) rotate(0);z-index:3}
+/* صفحة الكتاب */
+.book{display:grid;grid-template-columns:minmax(170px,270px) minmax(0,1fr) 320px;gap:36px;padding:30px var(--pad)}.book .acts{margin:18px 0}.toc{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:20px;max-height:520px;overflow:auto}.toc a{display:block;padding:8px 10px;text-decoration:none;border-bottom:1px solid var(--line);break-inside:avoid;overflow-wrap:anywhere}.toc a:hover{background:var(--s1)}.toc a[aria-current]{color:var(--ac)}
+/* القارئ */
+.rd{--rb:#0e1422;--rt:#dfe3ea;--rm:#a7b1c4;--rl:#2f3b54;--rh:#e2b56c26;background:var(--rb);color:var(--rt);min-height:100dvh;margin-bottom:-56px}.rd.paper{--rb:#efe6d2;--rt:#33291c;--rm:#6b5c45;--rl:#d3c5a8;--rh:#c98f2b3d}.rd.light{--rb:#fff;--rt:#1c1f26;--rm:#5c6371;--rl:#dcdfe6;--rh:#e2b56c4d}
+.rt{position:sticky;top:69px;z-index:10;background:var(--rb);border-bottom:1px solid var(--rl);display:flex;gap:8px;align-items:center;padding:8px var(--pad);flex-wrap:wrap}.rt .btn{min-height:40px;padding:0 13px;background:none;border-color:var(--rl);color:inherit}.rt .btn.p{background:var(--ac);color:var(--acd)}.rt .ti{flex:1 1 180px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rm)}.rt .ti a{color:inherit}
+.rt select{height:40px;max-width:220px;background:var(--rb);color:inherit;border:1px solid var(--rl);border-radius:8px;padding:0 8px}
+.tx{max-width:46rem;margin:0 auto;padding:34px clamp(18px,4vw,40px) 60px;font:400 var(--fs,1.35rem)/2.05 Amiri,"Sakkal Majalla","Geeza Pro",serif;overflow-wrap:anywhere}.tx[dir=ltr]{font-family:Georgia,"Times New Roman",serif;line-height:1.75;font-size:calc(var(--fs,1.35rem)*.88)}
+.tx h1{font-size:1.65em;text-align:center;margin:0 0 1.2em}.tx h2{font-size:1.3em;margin:1.7em 0 .6em}.tx p{margin:0 0 1em;border-radius:6px;transition:background .2s;content-visibility:auto;contain-intrinsic-size:auto 120px;cursor:auto}.tx p.v{white-space:pre-line;text-align:center;line-height:1.9}.tx .on{background:var(--rh);box-shadow:0 0 0 8px var(--rh)}
+.tx.pick p{cursor:pointer}
+.rn{display:flex;justify-content:space-between;gap:10px;max-width:46rem;margin:0 auto;padding:0 20px 70px}.rn .btn{background:none;color:inherit;border-color:var(--rl);max-width:48%}
+.pr{height:3px;background:var(--ac);width:0;position:absolute;bottom:-1px;inset-inline-start:0}
+/* المشغّل */
+#bar:not([hidden]){position:fixed;inset:auto 0 0;z-index:25;background:var(--s1);border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 16px;align-items:center;padding:10px var(--pad) max(10px,env(safe-area-inset-bottom))}
+#bar .cov{width:38px;padding:3px;box-shadow:none}#bar .cov:after,#bar .cov svg,#bar .cov i{display:none}#bar .cov b{font-size:.42rem!important}
+#bar .n{min-width:0}#bar .n a{display:block;font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar .n small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .c{display:flex;gap:6px;direction:ltr}.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s2);display:grid;place-items:center;cursor:pointer;color:var(--tx)}.ib svg{width:20px}.ib.p{background:var(--ac);color:var(--acd);border-color:var(--ac)}
+#bar .o{display:flex;gap:8px;align-items:center}#bar select{height:42px;background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:0 8px;max-width:230px}#bar .btn{min-height:42px;padding:0 14px}
+#bar .sk{grid-column:1/-1;display:flex;gap:10px;align-items:center;direction:ltr;font-size:.85rem;color:var(--mut)}#bar input[type=range]{flex:1;accent-color:var(--ac)}
+/* لوحة الأصوات */
+dialog{background:var(--s1);color:var(--tx);border:1px solid var(--line);border-radius:14px;width:min(660px,94vw);max-height:86dvh;padding:22px;overflow:auto}dialog::backdrop{background:#060a14c9}dialog h2{font:700 1.5rem Amiri,serif}dialog h3{font-size:1.05rem;margin:22px 0 4px}dialog p{color:var(--mut);margin:4px 0 10px;font-size:.95rem}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.vs button{display:block;text-align:start;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-width:0}.vs button:hover{border-color:var(--mut)}.vs button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.vs small{display:block;color:var(--mut);overflow-wrap:anywhere}
+.dl{height:8px;border-radius:9px;background:var(--s2);overflow:hidden;margin:10px 0}.dl i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+dialog .x{position:sticky;top:0;float:left}
+@media(max-width:1100px){.book{grid-template-columns:minmax(120px,210px) minmax(0,1fr)}.book aside{grid-column:1/-1}}
+@media(max-width:860px){.rt{top:116px}.hero.b{grid-template-columns:1fr;padding-top:28px}.fan{height:240px;order:-1}.toc{columns:1}#bar:not([hidden]){grid-template-columns:auto minmax(0,1fr) auto}#bar .o{grid-column:1/-1;justify-content:space-between}#bar select{flex:1}.rt .ti{flex-basis:100%}.top{position:static}.rt{top:0}}
+@media(max-width:560px){.book{grid-template-columns:104px minmax(0,1fr);gap:18px}.book .rest{grid-column:1/-1}}
+.fan a{text-decoration:none}
